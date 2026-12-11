@@ -73,19 +73,19 @@ export function App() {
 
   return (
     <div className="flex flex-col min-h-screen bg-[#373e48] text-white p-4">
-      <p>This tool applies French typography to the current target string.</p>
+      <p>Issues will be listed below. Click the button below to fix errors. Warnings are listed in yellow and must be fixed by you.</p>
       <div>
         <h2 className="p-2">Current Issues:</h2>
         {
           issues ? 
             issues.map((issue) => {
               return (
-                <ul className={issue.class === "error" ? "list-disc list-outside pl-5 space-y-2 text-red-400": "list-disc list-outside pl-5 space-y-2 text-yellow-400"}>
-                  <li>{issue.message}</li>
+                <ul className={`list-disc list-outside pl-7 space-y-2 ${issue.class === "error" ? "text-red-400" : "text-yellow-400"}`}>
+                  <li className="pl-2">{issue.message}</li>
                 </ul>
               )
             }) :
-            <span className="text-green-500">None</span>
+            <span className="text-green-500 pl-5">None</span>
         }
       </div>
       <div className="border m-4">
