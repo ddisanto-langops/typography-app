@@ -72,12 +72,22 @@ export function App() {
   })
 
   const hasErrors = issues?.some((rule) => rule.class === "error")
+  const hasWarnings = issues?.some((rule) => rule.class === "warning")
+  const buttonText = () => {
+    if (hasErrors) {
+      return "Resolve Errors"
+    } else if (!hasErrors && hasWarnings) {
+      return "Please check & resolve manually"
+    } else {
+      return "No Problems Detected"
+    }
+  }
 
   return (
     <div className="flex flex-col min-h-screen bg-[#373e48] text-white p-4">
-      <p>Errors and warnings will be listed below. Click the button to fix errors. Warnings are listed in yellow and must be fixed manually.</p>
-      <div>
-        <h2 className="p-2">Current Issues:</h2>
+      <p className="m-6">Below are <span className="text-red-400">errors</span> and <span className="text-yellow-400">warnings</span>. Click the button to fix errors. Warnings are listed in yellow and must be fixed manually.</p>
+      <div className="m-6">
+        <h2 className="p-2">Errors & Warnings:</h2>
         {
           issues ? 
             issues.map((issue) => {
@@ -90,15 +100,13 @@ export function App() {
             <span className="text-green-500 pl-5">None</span>
         }
       </div>
-      <div className="border m-4">
-        <p className="p-4">{targetText}</p>
-      </div>
+
       <button
         disabled={!hasErrors}
         className="bg-green-500 hover:bg-green-600 p-2 rounded cursor-pointer m-4 disabled:bg-gray-400 disabled:hover:bg-gray-400 disabled:cursor-not-allowed"
         onClick={handleClick}
       >
-        {!hasErrors ? "No Errors Detected" : "Resolve Issues"}
+        {buttonText()}
       </button>
     </div>
   )
