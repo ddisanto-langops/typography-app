@@ -71,9 +71,11 @@ export function App() {
     setTargetText(payload.newText ?? null)
   })
 
+  const hasErrors = issues?.some((rule) => rule.class === "error")
+
   return (
     <div className="flex flex-col min-h-screen bg-[#373e48] text-white p-4">
-      <p>Issues will be listed below. Click the button below to fix errors. Warnings are listed in yellow and must be fixed by you.</p>
+      <p>Errors and warnings will be listed below. Click the button to fix errors. Warnings are listed in yellow and must be fixed manually.</p>
       <div>
         <h2 className="p-2">Current Issues:</h2>
         {
@@ -92,11 +94,11 @@ export function App() {
         <p className="p-4">{targetText}</p>
       </div>
       <button
-        disabled={issues === null}
+        disabled={!hasErrors}
         className="bg-green-500 hover:bg-green-600 p-2 rounded cursor-pointer m-4 disabled:bg-gray-400 disabled:hover:bg-gray-400 disabled:cursor-not-allowed"
         onClick={handleClick}
       >
-        {issues === null ? "No Problems Detected" : "Resolve Issues"}
+        {!hasErrors ? "No Errors Detected" : "Resolve Issues"}
       </button>
     </div>
   )
