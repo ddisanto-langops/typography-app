@@ -57,5 +57,11 @@ export const FrenchRules: TypographyRule[] = [
         class: "warning",
         message: "The translation appears to contain imperial units, please convert to metric",
         test: (text) => /\b(miles|milles|pouces?)\b/i.test(text),
+    },
+    {
+        id: "warning-tags-spacing",
+        class: "warning",
+        message: "Translation contains one or more format tags with no space on either side, please check if this is intentional.",
+        test: (text) => /\S<[^>]+>\S/.test(text)
     }
 ] 
