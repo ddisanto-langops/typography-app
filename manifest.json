@@ -1,0 +1,20 @@
+{
+  "$schema": "./node_modules/@crowdin/serverless-apps-sdk/manifest.schema.json",
+  "name": "French Typography Tool",
+  "logo": "/logo.svg",
+  "scopes": [
+    "project.settings:read",
+    "project.status.progress:read",
+    "group:read"
+  ],
+  "modules": {
+    "editor-right-panel": [
+      {
+        "key": "organization-menu",
+        "name": "French Typography Tool",
+        "modes": ["translate"],
+        "environments": ["crowdin"]
+      }
+    ]
+  }
+}
